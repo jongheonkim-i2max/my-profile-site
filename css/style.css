@@ -1,0 +1,94 @@
+/* Tailwind 유틸리티로 처리하기 어려운 커스텀 스타일 */
+
+#header.scrolled {
+  border-color: rgb(226 232 240);
+  box-shadow: 0 1px 12px rgb(15 23 42 / 0.06);
+}
+.dark #header.scrolled { border-color: rgb(30 41 59); }
+
+.nav-link { color: inherit; transition: color .2s; }
+.nav-link:hover, .nav-link.active { color: #2563eb; }
+.dark .nav-link:hover, .dark .nav-link.active { color: #60a5fa; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 9999px; transition: background .2s;
+}
+.icon-btn:hover { background: rgb(148 163 184 / 0.18); }
+
+.section-title {
+  font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; color: #0f172a;
+}
+.dark .section-title { color: #fff; }
+
+.card {
+  border: 1px solid rgb(226 232 240); border-radius: 1rem; background: #fff; padding: 1.5rem;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.dark .card { background: rgb(15 23 42); border-color: rgb(30 41 59); }
+.card:hover {
+  transform: translateY(-4px); border-color: #60a5fa;
+  box-shadow: 0 12px 30px rgb(37 99 235 / 0.12);
+}
+
+.skill-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; border-radius: .75rem; font-weight: 800; font-size: .95rem;
+}
+.skill-name { margin-top: 1rem; font-weight: 700; color: #0f172a; }
+.dark .skill-name { color: #fff; }
+.skill-desc { margin-top: .25rem; font-size: .875rem; color: #64748b; }
+
+.tag {
+  border-radius: 9999px; background: rgb(219 234 254); color: #1d4ed8;
+  padding: .25rem .75rem; font-size: .75rem; font-weight: 600;
+}
+.dark .tag { background: rgb(59 130 246 / 0.18); color: #93c5fd; }
+
+.tag-violet { background: rgb(237 233 254); color: #6d28d9; }
+.dark .tag-violet { background: rgb(139 92 246 / 0.18); color: #c4b5fd; }
+.tag-green { background: rgb(209 250 229); color: #047857; }
+.dark .tag-green { background: rgb(16 185 129 / 0.18); color: #6ee7b7; }
+
+.blob { position: absolute; border-radius: 9999px; filter: blur(70px); animation: float 9s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-24px); } }
+
+/* 스크롤 reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .blob { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Hero 리스트 */
+.hero-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid rgb(203 213 225); }
+.hero-list li:last-child { border-bottom: 1px solid rgb(203 213 225); }
+.dark .hero-list li { border-color: rgb(51 65 85); }
+.hero-list li span:first-child { color: #0f172a; }
+.dark .hero-list li span:first-child { color: #fff; }
+.hero-list li span:last-child { text-align: right; color: #64748b; }
+
+/* 교차 띠배너 */
+.tape { position: absolute; left: -15%; width: 130%; overflow: hidden; box-shadow: 0 6px 20px rgb(15 23 42 / .25); }
+.tape-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.tape.rev .tape-track { animation-direction: reverse; }
+.tape:nth-child(2) .tape-track { animation-duration: 32s; }
+.tape:nth-child(3) .tape-track { animation-duration: 48s; }
+.tape-group { display: flex; flex-shrink: 0; align-items: center; }
+.tape-item { padding: 0 2rem; white-space: nowrap; font-size: .8rem; font-weight: 600; letter-spacing: .06em; line-height: 2.6rem; }
+.tape-dot { display: inline-flex; gap: 4px; }
+.tape-dot i { width: 7px; height: 7px; background: currentColor; display: block; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.tape-blue { background: #2563eb; color: #fff; }
+.tape-violet { background: #7c3aed; color: #fff; }
+.tape-green { background: #10b981; color: #052e24; }
+.tape-light { background: #e0e7ff; color: #1e293b; }
+.dark .tape-light { background: #e2e8f0; }
+
+@media (prefers-reduced-motion: reduce) { .tape-track { animation: none; } }

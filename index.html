@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김종헌 | 퍼블리셔</title>
+  <meta name="description" content="8년차 퍼블리셔 김종헌입니다. 유저 입장에서 바라본 후 시각화를 노력하는 퍼블리셔." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>
+    // 다크모드 깜빡임 방지: 렌더 전에 적용
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'Inter', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-white text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300 font-sans">
+
+  <!-- Header -->
+  <header id="header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-white/70 backdrop-blur dark:bg-slate-950/70 transition">
+    <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+      <a href="#home" class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">JH<span class="text-blue-600">.</span></a>
+      <ul class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="다크모드 전환" class="icon-btn">
+          <svg class="h-5 w-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" class="icon-btn md:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <ul id="mobile-menu" class="hidden border-t border-slate-200 px-6 py-3 text-sm font-medium dark:border-slate-800 md:hidden">
+      <li><a href="#home" class="block py-2">Home</a></li>
+      <li><a href="#about" class="block py-2">About</a></li>
+      <li><a href="#skills" class="block py-2">Skills</a></li>
+      <li><a href="#projects" class="block py-2">Projects</a></li>
+      <li><a href="#contact" class="block py-2">Contact</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative flex min-h-screen flex-col overflow-hidden pt-16">
+      <div class="blob left-[-6rem] top-24 h-72 w-72 bg-blue-300/50 dark:bg-blue-600/30"></div>
+      <div class="blob right-[-4rem] top-40 h-80 w-80 bg-violet-300/50 dark:bg-violet-600/25"></div>
+
+      <div class="relative mx-auto grid w-full max-w-6xl gap-12 px-6 pb-10 pt-16 lg:grid-cols-2 lg:items-end">
+        <div>
+          <div class="reveal mb-8 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-b/ㄴlue-500 via-violet-500 to-emerald-500 text-2xl font-extrabold text-white shadow-lg shadow-blue-500/30">JH</div>
+          <p class="reveal text-sm font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">Web Publisher</p>
+          <h1 class="reveal mt-3 text-5xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-6xl">
+            안녕하세요,<br />퍼블리셔 <span class="bg-gradient-to-r from-blue-600 via-violet-600 to-emerald-500 bg-clip-text text-transparent">김무개</span>입니다.
+          </h1>
+          <p class="reveal mt-6 max-w-md text-lg leading-relaxed">8년차 퍼블리셔. 유저 입장에서 바라본 후 시각화를 노력합니다.</p>
+          <div class="reveal mt-8 flex flex-wrap gap-3">
+            <a href="#projects" class="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500">프로젝트 보기</a>
+            <a href="#contact" class="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-400">연락하기</a>
+          </div>
+        </div>
+
+        <ul class="reveal hero-list text-xs font-medium uppercase tracking-wider lg:ml-auto lg:w-full lg:max-w-md">
+          <li><span>삼성</span><span>SAAS CRM 고객 홈페이지</span></li>
+          <li><span>현대</span><span>SAAS CRM 고객 홈페이지</span></li>
+          <li><span>SAAS CRM</span><span>고객 홈페이지</span></li>
+          <li><span>Stack</span><span>HTML · CSS · JS · Vue3 · React · Figma</span></li>
+        </ul>
+      </div>
+
+      <!-- 교차하는 띠배너 -->
+      <div class="tape-stage relative mt-auto h-[26rem] w-full" role="presentation">
+        <div class="tape tape-blue " style="top:58%;transform:rotate(0deg);z-index:1"><div class="tape-track" aria-hidden="true"><div class="tape-group"><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span></div><div class="tape-group"><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">TURNING COMPLEXITY INTO CLARITY</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">PUBLISHER</span><span class="tape-dot"><i></i><i></i></span></div></div></div>
+        <div class="tape tape-violet rev" style="top:40%;transform:rotate(-9deg);z-index:2"><div class="tape-track" aria-hidden="true"><div class="tape-group"><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span></div><div class="tape-group"><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">유저 입장에서 바라보다</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">시각화하다</span><span class="tape-dot"><i></i><i></i></span></div></div></div>
+        <div class="tape tape-green " style="top:52%;transform:rotate(7deg);z-index:3"><div class="tape-track" aria-hidden="true"><div class="tape-group"><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span></div><div class="tape-group"><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">HTML · CSS · JAVASCRIPT</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">VUE3 · REACT · FIGMA</span><span class="tape-dot"><i></i><i></i></span></div></div></div>
+        <div class="tape tape-light rev" style="top:80%;transform:rotate(0deg);z-index:4"><div class="tape-track" aria-hidden="true"><div class="tape-group"><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span></div><div class="tape-group"><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">8 YEARS OF PUBLISHING</span><span class="tape-dot"><i></i><i></i></span><span class="tape-item">KIM JONGHEON</span><span class="tape-dot"><i></i><i></i></span></div></div></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-5xl px-6 py-24">
+      <h2 class="section-title reveal">About</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-3">
+        <p class="reveal text-lg leading-relaxed md:col-span-2">
+          8년차 퍼블리셔 <strong class="text-slate-900 dark:text-white">김무개</strong>입니다.<br />
+          유저 입장에서 바라본 후 시각화를 노력하는 퍼블리셔로,
+          사용자가 편하게 느끼는 화면을 정확하고 깔끔한 마크업으로 구현합니다.
+        </p>
+        <div class="reveal card text-center">
+          <p class="text-5xl font-extrabold text-blue-600 dark:text-blue-400">8<span class="text-2xl">년차</span></p>
+          <p class="mt-2 text-sm">웹 퍼블리싱 경력</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="bg-slate-50 py-24 dark:bg-slate-900/50">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="section-title reveal">Skills</h2>
+        <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <li class="reveal card"><span class="skill-icon bg-violet-100 text-violet-600 dark:bg-violet-500/15">&lt;/&gt;</span><h3 class="skill-name">HTML</h3><p class="skill-desc">시맨틱 · 웹 접근성</p></li>
+          <li class="reveal card"><span class="skill-icon bg-blue-100 text-blue-600 dark:bg-blue-500/15">{ }</span><h3 class="skill-name">CSS</h3><p class="skill-desc">반응형 · 레이아웃</p></li>
+          <li class="reveal card"><span class="skill-icon bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15">JS</span><h3 class="skill-name">JavaScript</h3><p class="skill-desc">UI 인터랙션</p></li>
+          <li class="reveal card"><span class="skill-icon bg-blue-100 text-blue-600 dark:bg-blue-500/15">V</span><h3 class="skill-name">Vue3</h3><p class="skill-desc">컴포넌트 기반 UI</p></li>
+          <li class="reveal card"><span class="skill-icon bg-violet-100 text-violet-600 dark:bg-violet-500/15">⚛</span><h3 class="skill-name">React</h3><p class="skill-desc">컴포넌트 기반 UI</p></li>
+          <li class="reveal card"><span class="skill-icon bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15">F</span><h3 class="skill-name">Figma</h3><p class="skill-desc">디자인 협업 · 시안 분석</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="mx-auto max-w-5xl px-6 py-24">
+      <h2 class="section-title reveal">Projects</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="reveal card">
+          <span class="tag">삼성</span>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">삼성 고객 홈페이지</h3>
+          <p class="mt-3 leading-relaxed">SAAS CRM 기반 고객 홈페이지 제작</p>
+        </article>
+        <article class="reveal card">
+          <span class="tag tag-violet">현대</span>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">현대 고객 홈페이지</h3>
+          <p class="mt-3 leading-relaxed">SAAS CRM 기반 고객 홈페이지 제작</p>
+        </article>
+        <article class="reveal card">
+          <span class="tag tag-green">SAAS CRM</span>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">각종 SAAS CRM 홈페이지</h3>
+          <p class="mt-3 leading-relaxed">다양한 SAAS CRM 기반 고객 홈페이지 제작</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-slate-50 py-24 dark:bg-slate-900/50">
+      <div class="mx-auto max-w-5xl px-6 text-center">
+        <h2 class="section-title reveal">Contact</h2>
+        <p class="reveal mx-auto mt-6 max-w-md">함께 일하고 싶으시거나 궁금한 점이 있다면 편하게 연락주세요.</p>
+        <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:jhk@gmail.com" class="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500">jhk@gmail.com</a>
+          <button id="copy-email" type="button" class="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:text-slate-200">이메일 복사</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
+    © 2026 김무개. All rights reserved.
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-4 rounded-full bg-slate-900 px-5 py-2 text-sm text-white opacity-0 transition dark:bg-white dark:text-slate-900"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
